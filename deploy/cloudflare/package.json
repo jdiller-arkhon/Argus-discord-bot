@@ -1,8 +1,8 @@
 {
-  "name": "@arkhon/argus-cloudflare",
+  "name": "@arkhon/roster-cloudflare",
   "private": true,
   "type": "module",
-  "description": "Runs the Argus bot on Cloudflare Containers behind one Worker, with its database on D1.",
+  "description": "Runs the Roster bot on Cloudflare Containers behind one Worker, with its database on D1.",
   "scripts": {
     "deploy": "wrangler deploy",
     "tail": "wrangler tail",

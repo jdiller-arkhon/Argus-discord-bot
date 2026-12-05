@@ -1,5 +1,5 @@
 {
-  "name": "arkhon-argus-discord-bot",
+  "name": "arkhon-roster-discord-bot",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.0",
@@ -7,16 +7,16 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -b bots/argus",
-    "typecheck": "tsc -b bots/argus packages/shared/tsconfig.test.json bots/argus/tsconfig.test.json && tsc -p deploy/cloudflare",
+    "build": "tsc -b bots/roster",
+    "typecheck": "tsc -b bots/roster packages/shared/tsconfig.test.json bots/roster/tsconfig.test.json && tsc -p deploy/cloudflare",
     "test": "vitest run",
     "test:watch": "vitest",
-    "argus:dev": "pnpm --filter @arkhon/argus-bot dev",
-    "argus:register": "pnpm --filter @arkhon/argus-bot register",
-    "argus:event": "pnpm --filter @arkhon/argus-bot dev-tool event",
-    "argus:mock-status": "pnpm --filter @arkhon/argus-bot dev-tool status",
-    "argus:doctor": "pnpm --filter @arkhon/argus-bot doctor",
-    "deploy:cloudflare": "pnpm --filter @arkhon/argus-cloudflare run deploy"
+    "roster:dev": "pnpm --filter @arkhon/roster-bot dev",
+    "roster:register": "pnpm --filter @arkhon/roster-bot register",
+    "roster:event": "pnpm --filter @arkhon/roster-bot dev-tool event",
+    "roster:mock-status": "pnpm --filter @arkhon/roster-bot dev-tool status",
+    "roster:doctor": "pnpm --filter @arkhon/roster-bot doctor",
+    "deploy:cloudflare": "pnpm --filter @arkhon/roster-cloudflare run deploy"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",

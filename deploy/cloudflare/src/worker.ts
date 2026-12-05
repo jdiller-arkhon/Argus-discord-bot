@@ -1,9 +1,9 @@
 /**
- * Cloudflare entry point for the Argus bot, after the Ops bot's deploy/cloudflare/src/worker.ts.
+ * Cloudflare entry point for the Roster bot, after the Ops bot's deploy/cloudflare/src/worker.ts.
  *
- * The bot is the unchanged Docker image (bots/argus/Dockerfile) on Cloudflare Containers, as one
+ * The bot is the unchanged Docker image (bots/roster/Dockerfile) on Cloudflare Containers, as one
  * always-on instance. This Worker:
- *   - forwards /webhooks/argus (alerts from the Arkhon website) and /healthz to the container,
+ *   - forwards /webhooks/roster (alerts from the Arkhon website) and /healthz to the container,
  *   - passes the Worker's secrets to the container as environment variables,
  *   - keeps the gateway connection alive: activity expiry is ignored, and a cron trigger starts the
  *     container after deploys, crashes or platform restarts,
@@ -21,12 +21,12 @@ import { BOT_PORT, containerEnv, envFingerprint, INSTANCE_NAME, isBotPath, missi
 const STARTED_WITH = 'startedWithEnv';
 
 interface Env {
-  ARGUS_BOT: DurableObjectNamespace<ArgusBot>;
+  ROSTER_BOT: DurableObjectNamespace<RosterBot>;
   DB: D1Database;
   [key: string]: unknown;
 }
 
-export class ArgusBot extends Container<Env> {
+export class RosterBot extends Container<Env> {
   override defaultPort = BOT_PORT;
   // Checked periodically; onActivityExpired keeps the instance running regardless.
   override sleepAfter = '1h';
@@ -63,35 +63,35 @@ export class ArgusBot extends Container<Env> {
   }
 
   override onError(error: unknown): void {
-    console.error(JSON.stringify({ msg: 'container error', bot: 'argus', error: String(error) }));
+    console.error(JSON.stringify({ msg: 'container error', bot: 'roster', error: String(error) }));
   }
 }
 
 // The database bridge, reachable only from inside the container. Assigned (not a static class
 // field) so it goes through Container's setter, which registers handlers by class name.
-ArgusBot.outboundByHost = {
+RosterBot.outboundByHost = {
   [D1_BRIDGE_HOST]: (request: Request, env: Env) => handleD1BridgeRequest(request, env.DB),
 };
 
-function instance(env: Env): DurableObjectStub<ArgusBot> {
-  return env.ARGUS_BOT.getByName(INSTANCE_NAME);
+function instance(env: Env): DurableObjectStub<RosterBot> {
+  return env.ROSTER_BOT.getByName(INSTANCE_NAME);
 }
 
 async function ensureRunning(env: Env): Promise<void> {
   const missing = missingRequired(containerEnv(env));
   if (missing.length) {
-    console.error(JSON.stringify({ msg: 'bot not started: missing configuration', bot: 'argus', missing }));
+    console.error(JSON.stringify({ msg: 'bot not started: missing configuration', bot: 'roster', missing }));
     return;
   }
   try {
     const stub = instance(env);
     if (await stub.restartIfConfigChanged()) {
-      console.log(JSON.stringify({ msg: 'configuration changed: restarting', bot: 'argus' }));
+      console.log(JSON.stringify({ msg: 'configuration changed: restarting', bot: 'roster' }));
     }
-    const res = await stub.fetch('http://argus.internal/healthz');
-    console.log(JSON.stringify({ msg: 'health check', bot: 'argus', status: res.status }));
+    const res = await stub.fetch('http://roster.internal/healthz');
+    console.log(JSON.stringify({ msg: 'health check', bot: 'roster', status: res.status }));
   } catch (error) {
-    console.error(JSON.stringify({ msg: 'health check failed', bot: 'argus', error: String(error) }));
+    console.error(JSON.stringify({ msg: 'health check failed', bot: 'roster', error: String(error) }));
   }
 }
 

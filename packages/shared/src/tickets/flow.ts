@@ -35,9 +35,9 @@ export const TICKET_FIELDS = {
 } as const;
 
 export interface TicketFlowOptions {
-  /** Product slug stored on each ticket, e.g. `argus`. */
+  /** Product slug stored on each ticket, e.g. `roster`. */
   product: string;
-  /** Display name, e.g. `Argus`. */
+  /** Display name, e.g. `Roster`. */
   productLabel: string;
   /** Custom ID prefix for the flow's buttons and modal. Default `ticket`. */
   prefix?: string;
@@ -52,7 +52,7 @@ export interface TicketFlowOptions {
   categoryId?: string;
   /** Where a summary is posted when a ticket closes. */
   archiveChannelId?: string;
-  /** Label for the optional reference field in the modal, e.g. "Argus job ID (optional)". */
+  /** Label for the optional reference field in the modal, e.g. "Roster job ID (optional)". */
   referenceLabel?: string;
   color?: number;
   now?: () => Date;

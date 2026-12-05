@@ -32,7 +32,7 @@ export interface Ticket {
   channelKind: 'thread' | 'channel';
   subject: string;
   description: string;
-  /** Optional product reference the user supplied, e.g. an Argus job ID. */
+  /** Optional product reference the user supplied, e.g. a Roster job ID. */
   reference: string | null;
   status: TicketStatus;
   claimedById: string | null;

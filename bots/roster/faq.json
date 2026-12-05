@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "id": "link",
+      "question": "How do I link my Roster account to Discord?",
+      "answer": "In Roster, open **Settings → Discord** and generate a one-time code, then run `/roster link code:<code>` here. Codes are single-use and expire after a few minutes."
+    },
+    {
+      "id": "quote",
+      "question": "How is my job priced?",
+      "answer": "Roster builds an itemized quote from the service, site size, travel distance, turnaround (standard, priority, or rush), image count, and add-ons. You see the full breakdown before you book."
+    },
+    {
+      "id": "pilot",
+      "question": "When will a pilot pick up my job?",
+      "answer": "Verified pilots whose service area covers your site are alerted as soon as payment clears. If nobody accepts within 48 hours, Roster emails you and our team steps in. Track it with `/roster jobs`."
+    },
+    {
+      "id": "deliverables",
+      "question": "Where are my photos, maps, and reports?",
+      "answer": "Deliverables land in your Roster portal when the pilot finishes. The job moves to **Ready for your review**; approve it there to close the job. `/roster job id:<id>` shows what has been uploaded."
+    },
+    {
+      "id": "verify",
+      "question": "What do pilots need to get verified?",
+      "answer": "An FAA Part 107 certificate, liability insurance (annual, or on-demand per flight), a government ID, and drone registration. Upload them in Roster; `/roster credentials` shows review status and expiry dates."
+    },
+    {
+      "id": "accept",
+      "question": "Why can't I accept missions?",
+      "answer": "Missions can be accepted only while all your credentials are approved and current. Higher standing tiers see new missions sooner, so a mission may appear for you a little after it is posted."
+    },
+    {
+      "id": "payouts",
+      "question": "When do pilots get paid?",
+      "answer": "Your payout is released once the client approves the job. Payouts go to your connected Stripe account; eligible balances can also be paid out instantly from Roster. Check `/roster earnings`."
+    },
+    {
+      "id": "airspace",
+      "question": "Does Roster clear airspace for me?",
+      "answer": "No. Roster shows an advisory FAA facility-map ceiling for the site, but the pilot is responsible for LAANC or DroneZone authorization and for flying safely under Part 107."
+    }
+  ]
+}
