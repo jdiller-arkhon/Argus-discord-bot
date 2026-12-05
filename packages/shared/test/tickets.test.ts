@@ -31,16 +31,16 @@ describe('ticket state machine', () => {
 
 describe('TicketStore', () => {
   const setup = async () => new TicketStore(await openSqliteDb(':memory:', [{ version: 1, name: 'tickets', sql: ticketsMigrationSql }]));
-  const base = { guildId: '1'.repeat(18), product: 'argus', userId: '2'.repeat(18), subject: 'Upload stuck', description: 'Zip upload stalls at 90%' };
+  const base = { guildId: '1'.repeat(18), product: 'roster', userId: '2'.repeat(18), subject: 'Upload stuck', description: 'Zip upload stalls at 90%' };
 
   it('creates tickets and finds the active one per user and product', async () => {
     const store = await setup();
     const ticket = await store.create({ ...base, reference: '1042' });
     expect(ticket).toMatchObject({ status: 'open', reference: '1042', channelId: null });
     // Not "active" until it has a channel.
-    expect(await store.findActiveForUser(base.userId, 'argus')).toBeUndefined();
+    expect(await store.findActiveForUser(base.userId, 'roster')).toBeUndefined();
     await store.setChannel(ticket.id, '3'.repeat(18), 'thread');
-    expect((await store.findActiveForUser(base.userId, 'argus'))?.id).toBe(ticket.id);
+    expect((await store.findActiveForUser(base.userId, 'roster'))?.id).toBe(ticket.id);
     expect(await store.findActiveForUser(base.userId, 'certa')).toBeUndefined();
     expect(await store.activeChannelIds()).toEqual(['3'.repeat(18)]);
   });
@@ -71,7 +71,7 @@ describe('TicketStore', () => {
 
 describe('ticketChannelName', () => {
   it('slugs the username and pads the id', () => {
-    expect(ticketChannelName(7, 'argus', 'Ava.Rodriguez!!')).toBe('argus-0007-ava-rodriguez');
-    expect(ticketChannelName(12345, 'argus', '___')).toBe('argus-12345-user');
+    expect(ticketChannelName(7, 'roster', 'Ava.Rodriguez!!')).toBe('roster-0007-ava-rodriguez');
+    expect(ticketChannelName(12345, 'roster', '___')).toBe('roster-12345-user');
   });
 });

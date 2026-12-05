@@ -1,8 +1,10 @@
-// Cloudflare deployment for the Argus bot. See docs/deploy.md.
-// `wrangler deploy` builds bots/argus/Dockerfile with the repository root as build context,
+// Cloudflare deployment for the Roster bot. See docs/deploy.md.
+// `wrangler deploy` builds bots/roster/Dockerfile with the repository root as build context,
 // so Docker must be running on the machine that deploys (GitHub Actions has it).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker and D1 names keep the original "argus-bot" resource names: renaming the Worker would
+  // deploy a second Worker beside the live one (two gateway connections answering every event).
   "name": "argus-bot",
   "main": "src/worker.ts",
   "compatibility_date": "2026-10-01",
@@ -10,8 +12,8 @@
 
   "containers": [
     {
-      "class_name": "ArgusBot",
-      "image": "../../bots/argus/Dockerfile",
+      "class_name": "RosterBot",
+      "image": "../../bots/roster/Dockerfile",
       "image_build_context": "../..",
       // 1/4 vCPU, 1 GiB memory: room for discord.js and the webhook server.
       "instance_type": "basic",
@@ -21,11 +23,14 @@
   ],
 
   "durable_objects": {
-    "bindings": [{ "name": "ARGUS_BOT", "class_name": "ArgusBot" }],
+    "bindings": [{ "name": "ROSTER_BOT", "class_name": "RosterBot" }],
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArgusBot"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ArgusBot"] },
+    { "tag": "v2", "renamed_classes": [{ "from": "ArgusBot", "to": "RosterBot" }] },
+  ],
 
-  // The bot's database (D1). The bot applies its migrations (bots/argus/src/db.ts) on startup.
+  // The bot's database (D1). The bot applies its migrations (bots/roster/src/db.ts) on startup.
   "d1_databases": [
     {
       "binding": "DB",

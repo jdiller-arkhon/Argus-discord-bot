@@ -30,7 +30,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - name: Build the bot image
-        run: docker build -f bots/argus/Dockerfile -t argus-bot:ci .
+        run: docker build -f bots/roster/Dockerfile -t roster-bot:ci .
 
   deploy:
     needs: check
