@@ -12,6 +12,10 @@
 
   "containers": [
     {
+      // Keep the container application created before the Argus -> Roster rename.
+      // The renamed Durable Object still owns it; a new name fails with
+      // DURABLE_OBJECT_ALREADY_HAS_APPLICATION.
+      "name": "argus-bot-argusbot",
       "class_name": "RosterBot",
       "image": "../../bots/roster/Dockerfile",
       "image_build_context": "../..",
